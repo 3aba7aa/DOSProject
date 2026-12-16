@@ -1,0 +1,25 @@
+===== CLIENT =====
+Search results for 'distributed systems':
+  [1] How to get a good grade in DOS in 40 minutes a day
+  [2] RPCs for Noobs
+Search results for 'undergraduate school':
+  [3] Xen and the Art of Surviving Undergraduate School
+  [4] Cooking for the Impatient Undergrad
+Item 2: RPCs for Noobs
+  In stock: 10
+  Price:    $40.00
+bought book RPCs for Noobs
+Item 2: RPCs for Noobs
+  In stock: 9
+  Price:    $40.00
+
+===== ORDER SERVER LOG =====
+bought book RPCs for Noobs
+
+===== CATALOG SERVER LOG =====
+search topic='distributed systems' -> [{'id': 1, 'title': 'How to get a good grade in DOS in 40 minutes a day'}, {'id': 2, 'title': 'RPCs for Noobs'}]
+search topic='undergraduate school' -> [{'id': 3, 'title': 'Xen and the Art of Surviving Undergraduate School'}, {'id': 4, 'title': 'Cooking for the Impatient Undergrad'}]
+info item=2 -> {'title': 'RPCs for Noobs', 'quantity': 10, 'price': 40.0}
+info item=2 -> {'title': 'RPCs for Noobs', 'quantity': 10, 'price': 40.0}
+update item=2 -> quantity=9 price=40.0
+info item=2 -> {'title': 'RPCs for Noobs', 'quantity': 9, 'price': 40.0}
