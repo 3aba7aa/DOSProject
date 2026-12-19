@@ -1,17 +1,60 @@
 ===== CLIENT =====
+bazar> search distributed systems
 Search results for 'distributed systems':
   [1] How to get a good grade in DOS in 40 minutes a day
   [2] RPCs for Noobs
+bazar> search undergraduate school
 Search results for 'undergraduate school':
   [3] Xen and the Art of Surviving Undergraduate School
   [4] Cooking for the Impatient Undergrad
-Item 2: RPCs for Noobs
+  [5] How to finish Project 3 on time
+  [6] Why theory classes are so hard
+  [7] Spring in the Pioneer Valley
+bazar> info 5
+Item 5: How to finish Project 3 on time
   In stock: 10
-  Price:    $40.00
-bought book RPCs for Noobs
-Item 2: RPCs for Noobs
+  Price:    $35.00
+bazar> info 5
+Item 5: How to finish Project 3 on time
+  In stock: 10
+  Price:    $35.00
+bazar> purchase 5
+bought book How to finish Project 3 on time
+bazar> purchase 5
+bought book How to finish Project 3 on time
+bazar> purchase 5
+bought book How to finish Project 3 on time
+bazar> purchase 5
+bought book How to finish Project 3 on time
+bazar> purchase 5
+bought book How to finish Project 3 on time
+bazar> purchase 5
+bought book How to finish Project 3 on time
+bazar> purchase 5
+bought book How to finish Project 3 on time
+bazar> purchase 5
+bought book How to finish Project 3 on time
+bazar> purchase 5
+bought book How to finish Project 3 on time
+bazar> purchase 5
+bought book How to finish Project 3 on time
+bazar> purchase 5
+Purchase failed: out of stock
+bazar> info 5
+Item 5: How to finish Project 3 on time
+  In stock: 0
+  Price:    $35.00
+bazar> info 1
+Item 1: How to get a good grade in DOS in 40 minutes a day
+  In stock: 10
+  Price:    $50.00
+bazar> purchase 1
+bought book How to get a good grade in DOS in 40 minutes a day
+bazar> info 1
+Item 1: How to get a good grade in DOS in 40 minutes a day
   In stock: 9
-  Price:    $40.00
+  Price:    $50.00
+bazar> quit
 
 ===== ORDER SERVER LOG =====
 bought book RPCs for Noobs

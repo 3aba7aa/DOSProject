@@ -1,0 +1,250 @@
+catalog1-1          |  * Serving Flask app 'app'
+catalog1-1          |  * Debug mode: off
+catalog1-1          | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+frontend-1          |  * Serving Flask app 'app'
+order1-1            |  * Serving Flask app 'app'
+frontend-1          |  * Debug mode: off
+order1-1            |  * Debug mode: off
+order1-1            | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+order1-1            |  * Running on all addresses (0.0.0.0)
+order1-1            |  * Running on http://127.0.0.1:5002
+catalog1-1          |  * Running on all addresses (0.0.0.0)
+catalog1-1          |  * Running on http://127.0.0.1:5001
+catalog1-1          |  * Running on http://172.19.0.2:5001
+catalog1-1          | [33mPress CTRL+C to quit[0m
+catalog1-1          | [5001] search topic='distributed systems' -> 2 books
+catalog1-1          | 172.19.0.7 - - [19/Dec/2026 08:06:32] "GET /search/distributed%20systems HTTP/1.1" 200 -
+catalog1-1          | [5001] info item=5 -> {'title': 'How to finish Project 3 on time', 'quantity': 10, 'price': 35.0}
+catalog1-1          | 172.19.0.7 - - [19/Dec/2026 08:06:45] "GET /info/5 HTTP/1.1" 200 -
+catalog1-1          | [5001] info item=5 -> {'title': 'How to finish Project 3 on time', 'quantity': 10, 'price': 35.0}
+catalog1-1          | 172.19.0.5 - - [19/Dec/2026 08:06:50] "GET /info/5 HTTP/1.1" 200 -
+catalog1-1          | [5001] update item=5 {'delta_quantity': -1} -> quantity=9 price=35.0 (cache invalidated, forwarding to peer)
+catalog1-1          | 172.19.0.5 - - [19/Dec/2026 08:06:50] "PUT /update/5 HTTP/1.1" 200 -
+catalog1-1          | [5001] info item=5 -> {'title': 'How to finish Project 3 on time', 'quantity': 9, 'price': 35.0}
+frontend-1          | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+catalog1-1          | 172.19.0.4 - - [19/Dec/2026 08:06:55] "GET /info/5 HTTP/1.1" 200 -
+frontend-1          |  * Running on all addresses (0.0.0.0)
+frontend-1          |  * Running on http://127.0.0.1:5000
+frontend-1          |  * Running on http://172.19.0.7:5000
+frontend-1          | [33mPress CTRL+C to quit[0m
+catalog1-1          | [5001] update item=5 {'delta_quantity': -1} -> quantity=8 price=35.0 (cache invalidated, forwarding to peer)
+catalog1-1          | 172.19.0.4 - - [19/Dec/2026 08:06:55] "PUT /update/5 HTTP/1.1" 200 -
+catalog1-1          | [5001] replicated write item=5 {'delta_quantity': -1} -> quantity=7 price=35.0
+catalog1-1          | 172.19.0.3 - - [19/Dec/2026 08:06:57] "PUT /replicate/5 HTTP/1.1" 200 -
+catalog1-1          | [5001] replicated write item=5 {'delta_quantity': -1} -> quantity=6 price=35.0
+catalog1-1          | 172.19.0.3 - - [19/Dec/2026 08:06:58] "PUT /replicate/5 HTTP/1.1" 200 -
+catalog1-1          | [5001] info item=5 -> {'title': 'How to finish Project 3 on time', 'quantity': 6, 'price': 35.0}
+catalog2-1          |  * Serving Flask app 'app'
+frontend_nocache-1  |  * Serving Flask app 'app'
+order1-1            |  * Running on http://172.19.0.5:5002
+order1-1            | [33mPress CTRL+C to quit[0m
+order1-1            | [5002] bought book How to finish Project 3 on time (via catalog http://catalog1:5001)
+order2-1            |  * Serving Flask app 'app'
+order2-1            |  * Debug mode: off
+order2-1            | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+frontend_nocache-1  |  * Debug mode: off
+catalog1-1          | 172.19.0.5 - - [19/Dec/2026 08:06:59] "GET /info/5 HTTP/1.1" 200 -
+catalog1-1          | [5001] update item=5 {'delta_quantity': -1} -> quantity=5 price=35.0 (cache invalidated, forwarding to peer)
+order1-1            | 172.19.0.7 - - [19/Dec/2026 08:06:50] "POST /purchase/5 HTTP/1.1" 200 -
+order1-1            | [5002] replicated order: How to finish Project 3 on time
+order2-1            |  * Running on all addresses (0.0.0.0)
+catalog1-1          | 172.19.0.5 - - [19/Dec/2026 08:06:59] "PUT /update/5 HTTP/1.1" 200 -
+catalog1-1          | [5001] info item=5 -> {'title': 'How to finish Project 3 on time', 'quantity': 5, 'price': 35.0}
+catalog1-1          | 172.19.0.4 - - [19/Dec/2026 08:07:00] "GET /info/5 HTTP/1.1" 200 -
+order1-1            | 172.19.0.4 - - [19/Dec/2026 08:06:55] "POST /replicate HTTP/1.1" 200 -
+order1-1            | [5002] bought book How to finish Project 3 on time (via catalog http://catalog2:5001)
+frontend_nocache-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+frontend_nocache-1  |  * Running on all addresses (0.0.0.0)
+catalog2-1          |  * Debug mode: off
+catalog2-1          | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+catalog2-1          |  * Running on all addresses (0.0.0.0)
+order1-1            | 172.19.0.7 - - [19/Dec/2026 08:06:57] "POST /purchase/5 HTTP/1.1" 200 -
+order1-1            | [5002] replicated order: How to finish Project 3 on time
+order1-1            | 172.19.0.4 - - [19/Dec/2026 08:06:58] "POST /replicate HTTP/1.1" 200 -
+order1-1            | [5002] bought book How to finish Project 3 on time (via catalog http://catalog1:5001)
+catalog2-1          |  * Running on http://127.0.0.1:5001
+catalog2-1          |  * Running on http://172.19.0.3:5001
+order2-1            |  * Running on http://127.0.0.1:5002
+catalog1-1          | [5001] update item=5 {'delta_quantity': -1} -> quantity=4 price=35.0 (cache invalidated, forwarding to peer)
+catalog1-1          | 172.19.0.4 - - [19/Dec/2026 08:07:00] "PUT /update/5 HTTP/1.1" 200 -
+frontend-1          | [5000] search(distributed systems) -> catalog http://catalog1:5001: [{'id': 1, 'title': 'How to get a good grade in DOS in 40 minutes a day'}, {'id': 2, 'title': 'RPCs for Noobs'}]
+frontend-1          | 172.19.0.1 - - [19/Dec/2026 08:06:32] "GET /search/distributed%20systems HTTP/1.1" 200 -
+frontend-1          | [5000] search(undergraduate school) -> catalog http://catalog2:5001: [{'id': 3, 'title': 'Xen and the Art of Surviving Undergraduate School'}, {'id': 4, 'title': 'Cooking for the Impatient Undergrad'}, {'id': 5, 'title': 'How to finish Project 3 on time'}, {'id': 6, 'title': 'Why theory classes are so hard'}, {'id': 7, 'title': 'Spring in the Pioneer Valley'}]
+frontend_nocache-1  |  * Running on http://127.0.0.1:5000
+order1-1            | 172.19.0.7 - - [19/Dec/2026 08:06:59] "POST /purchase/5 HTTP/1.1" 200 -
+order1-1            | [5002] replicated order: How to finish Project 3 on time
+order1-1            | 172.19.0.4 - - [19/Dec/2026 08:07:00] "POST /replicate HTTP/1.1" 200 -
+order1-1            | [5002] bought book How to finish Project 3 on time (via catalog http://catalog2:5001)
+frontend-1          | 172.19.0.1 - - [19/Dec/2026 08:06:40] "GET /search/undergraduate%20school HTTP/1.1" 200 -
+frontend-1          | [5000] info(5) cache MISS -> catalog http://catalog1:5001: {'price': 35.0, 'quantity': 10, 'title': 'How to finish Project 3 on time'}
+frontend_nocache-1  |  * Running on http://172.19.0.6:5000
+catalog2-1          | [33mPress CTRL+C to quit[0m
+catalog2-1          | [5001] search topic='undergraduate school' -> 5 books
+catalog2-1          | 172.19.0.7 - - [19/Dec/2026 08:06:40] "GET /search/undergraduate%20school HTTP/1.1" 200 -
+frontend-1          | 172.19.0.1 - - [19/Dec/2026 08:06:45] "GET /info/5 HTTP/1.1" 200 -
+frontend-1          | [5000] info(5) cache HIT -> {'price': 35.0, 'quantity': 10, 'title': 'How to finish Project 3 on time'}
+frontend-1          | 172.19.0.1 - - [19/Dec/2026 08:06:47] "GET /info/5 HTTP/1.1" 200 -
+frontend-1          | [5000] INVALIDATE item=5 (was cached: True)
+order1-1            | 172.19.0.7 - - [19/Dec/2026 08:07:01] "POST /purchase/5 HTTP/1.1" 200 -
+catalog2-1          | [5001] replicated write item=5 {'delta_quantity': -1} -> quantity=9 price=35.0
+catalog2-1          | 172.19.0.2 - - [19/Dec/2026 08:06:50] "PUT /replicate/5 HTTP/1.1" 200 -
+catalog2-1          | [5001] replicated write item=5 {'delta_quantity': -1} -> quantity=8 price=35.0
+frontend_nocache-1  | [33mPress CTRL+C to quit[0m
+catalog1-1          | [5001] replicated write item=5 {'delta_quantity': -1} -> quantity=3 price=35.0
+catalog1-1          | 172.19.0.3 - - [19/Dec/2026 08:07:01] "PUT /replicate/5 HTTP/1.1" 200 -
+catalog1-1          | [5001] replicated write item=5 {'delta_quantity': -1} -> quantity=2 price=35.0
+order2-1            |  * Running on http://172.19.0.4:5002
+order2-1            | [33mPress CTRL+C to quit[0m
+order2-1            | [5002] replicated order: How to finish Project 3 on time
+catalog1-1          | 172.19.0.3 - - [19/Dec/2026 08:07:03] "PUT /replicate/5 HTTP/1.1" 200 -
+catalog2-1          | 172.19.0.2 - - [19/Dec/2026 08:06:55] "PUT /replicate/5 HTTP/1.1" 200 -
+catalog2-1          | [5001] info item=5 -> {'title': 'How to finish Project 3 on time', 'quantity': 8, 'price': 35.0}
+frontend-1          | 172.19.0.2 - - [19/Dec/2026 08:06:50] "POST /invalidate/5 HTTP/1.1" 200 -
+frontend-1          | [5000] INVALIDATE item=5 (was cached: False)
+catalog1-1          | [5001] info item=5 -> {'title': 'How to finish Project 3 on time', 'quantity': 2, 'price': 35.0}
+catalog1-1          | 172.19.0.5 - - [19/Dec/2026 08:07:04] "GET /info/5 HTTP/1.1" 200 -
+catalog1-1          | [5001] update item=5 {'delta_quantity': -1} -> quantity=1 price=35.0 (cache invalidated, forwarding to peer)
+order1-1            | [5002] replicated order: How to finish Project 3 on time
+catalog1-1          | 172.19.0.5 - - [19/Dec/2026 08:07:04] "PUT /update/5 HTTP/1.1" 200 -
+order2-1            | 172.19.0.5 - - [19/Dec/2026 08:06:50] "POST /replicate HTTP/1.1" 200 -
+order1-1            | 172.19.0.4 - - [19/Dec/2026 08:07:03] "POST /replicate HTTP/1.1" 200 -
+order1-1            | [5002] bought book How to finish Project 3 on time (via catalog http://catalog1:5001)
+order1-1            | 172.19.0.7 - - [19/Dec/2026 08:07:04] "POST /purchase/5 HTTP/1.1" 200 -
+catalog1-1          | [5001] info item=5 -> {'title': 'How to finish Project 3 on time', 'quantity': 1, 'price': 35.0}
+order2-1            | [5002] bought book How to finish Project 3 on time (via catalog http://catalog1:5001)
+frontend-1          | 172.19.0.3 - - [19/Dec/2026 08:06:50] "POST /invalidate/5 HTTP/1.1" 200 -
+frontend-1          | [5000] purchase(5) -> order http://order1:5002: {'success': True, 'title': 'How to finish Project 3 on time'}
+order1-1            | [5002] replicated order: How to finish Project 3 on time
+catalog1-1          | 172.19.0.4 - - [19/Dec/2026 08:07:05] "GET /info/5 HTTP/1.1" 200 -
+catalog1-1          | [5001] update item=5 {'delta_quantity': -1} -> quantity=0 price=35.0 (cache invalidated, forwarding to peer)
+frontend-1          | 172.19.0.1 - - [19/Dec/2026 08:06:50] "POST /purchase/5 HTTP/1.1" 200 -
+frontend-1          | [5000] INVALIDATE item=5 (was cached: False)
+order1-1            | 172.19.0.4 - - [19/Dec/2026 08:07:05] "POST /replicate HTTP/1.1" 200 -
+order1-1            | [5002] purchase failed: 'How to finish Project 3 on time' out of stock
+order1-1            | 172.19.0.7 - - [19/Dec/2026 08:07:06] "[31m[1mPOST /purchase/5 HTTP/1.1[0m" 409 -
+catalog2-1          | 172.19.0.5 - - [19/Dec/2026 08:06:57] "GET /info/5 HTTP/1.1" 200 -
+catalog2-1          | [5001] update item=5 {'delta_quantity': -1} -> quantity=7 price=35.0 (cache invalidated, forwarding to peer)
+catalog2-1          | 172.19.0.5 - - [19/Dec/2026 08:06:57] "PUT /update/5 HTTP/1.1" 200 -
+order2-1            | 172.19.0.7 - - [19/Dec/2026 08:06:55] "POST /purchase/5 HTTP/1.1" 200 -
+order2-1            | [5002] replicated order: How to finish Project 3 on time
+order2-1            | 172.19.0.5 - - [19/Dec/2026 08:06:57] "POST /replicate HTTP/1.1" 200 -
+catalog2-1          | [5001] info item=5 -> {'title': 'How to finish Project 3 on time', 'quantity': 7, 'price': 35.0}
+catalog2-1          | 172.19.0.4 - - [19/Dec/2026 08:06:57] "GET /info/5 HTTP/1.1" 200 -
+catalog1-1          | 172.19.0.4 - - [19/Dec/2026 08:07:05] "PUT /update/5 HTTP/1.1" 200 -
+catalog1-1          | [5001] info item=1 -> {'title': 'How to get a good grade in DOS in 40 minutes a day', 'quantity': 10, 'price': 50.0}
+catalog1-1          | 172.19.0.7 - - [19/Dec/2026 08:07:18] "GET /info/1 HTTP/1.1" 200 -
+frontend-1          | 172.19.0.2 - - [19/Dec/2026 08:06:55] "POST /invalidate/5 HTTP/1.1" 200 -
+catalog1-1          | [5001] replicated write item=1 {'delta_quantity': -1} -> quantity=9 price=50.0
+catalog1-1          | 172.19.0.3 - - [19/Dec/2026 08:07:22] "PUT /replicate/1 HTTP/1.1" 200 -
+order2-1            | [5002] bought book How to finish Project 3 on time (via catalog http://catalog2:5001)
+order2-1            | 172.19.0.7 - - [19/Dec/2026 08:06:58] "POST /purchase/5 HTTP/1.1" 200 -
+order2-1            | [5002] replicated order: How to finish Project 3 on time
+catalog2-1          | [5001] update item=5 {'delta_quantity': -1} -> quantity=6 price=35.0 (cache invalidated, forwarding to peer)
+order1-1            | [5002] replicated order: How to get a good grade in DOS in 40 minutes a day
+order2-1            | 172.19.0.5 - - [19/Dec/2026 08:06:59] "POST /replicate HTTP/1.1" 200 -
+order2-1            | [5002] bought book How to finish Project 3 on time (via catalog http://catalog1:5001)
+order2-1            | 172.19.0.7 - - [19/Dec/2026 08:07:00] "POST /purchase/5 HTTP/1.1" 200 -
+order2-1            | [5002] replicated order: How to finish Project 3 on time
+order1-1            | 172.19.0.4 - - [19/Dec/2026 08:07:22] "POST /replicate HTTP/1.1" 200 -
+catalog2-1          | 172.19.0.4 - - [19/Dec/2026 08:06:58] "PUT /update/5 HTTP/1.1" 200 -
+catalog2-1          | [5001] replicated write item=5 {'delta_quantity': -1} -> quantity=5 price=35.0
+order2-1            | 172.19.0.5 - - [19/Dec/2026 08:07:01] "POST /replicate HTTP/1.1" 200 -
+order2-1            | [5002] bought book How to finish Project 3 on time (via catalog http://catalog2:5001)
+catalog2-1          | 172.19.0.2 - - [19/Dec/2026 08:06:59] "PUT /replicate/5 HTTP/1.1" 200 -
+catalog2-1          | [5001] replicated write item=5 {'delta_quantity': -1} -> quantity=4 price=35.0
+catalog2-1          | 172.19.0.2 - - [19/Dec/2026 08:07:00] "PUT /replicate/5 HTTP/1.1" 200 -
+order2-1            | 172.19.0.7 - - [19/Dec/2026 08:07:03] "POST /purchase/5 HTTP/1.1" 200 -
+order2-1            | [5002] replicated order: How to finish Project 3 on time
+frontend-1          | [5000] INVALIDATE item=5 (was cached: False)
+frontend-1          | 172.19.0.3 - - [19/Dec/2026 08:06:55] "POST /invalidate/5 HTTP/1.1" 200 -
+frontend-1          | [5000] purchase(5) -> order http://order2:5002: {'success': True, 'title': 'How to finish Project 3 on time'}
+catalog2-1          | [5001] info item=5 -> {'title': 'How to finish Project 3 on time', 'quantity': 4, 'price': 35.0}
+catalog2-1          | 172.19.0.5 - - [19/Dec/2026 08:07:01] "GET /info/5 HTTP/1.1" 200 -
+frontend-1          | 172.19.0.1 - - [19/Dec/2026 08:06:55] "POST /purchase/5 HTTP/1.1" 200 -
+frontend-1          | [5000] INVALIDATE item=5 (was cached: False)
+frontend-1          | 172.19.0.3 - - [19/Dec/2026 08:06:57] "POST /invalidate/5 HTTP/1.1" 200 -
+catalog2-1          | [5001] update item=5 {'delta_quantity': -1} -> quantity=3 price=35.0 (cache invalidated, forwarding to peer)
+catalog2-1          | 172.19.0.5 - - [19/Dec/2026 08:07:01] "PUT /update/5 HTTP/1.1" 200 -
+order2-1            | 172.19.0.5 - - [19/Dec/2026 08:07:04] "POST /replicate HTTP/1.1" 200 -
+order2-1            | [5002] bought book How to finish Project 3 on time (via catalog http://catalog1:5001)
+order2-1            | 172.19.0.7 - - [19/Dec/2026 08:07:05] "POST /purchase/5 HTTP/1.1" 200 -
+frontend-1          | [5000] INVALIDATE item=5 (was cached: False)
+order2-1            | [5002] bought book How to get a good grade in DOS in 40 minutes a day (via catalog http://catalog2:5001)
+catalog2-1          | [5001] info item=5 -> {'title': 'How to finish Project 3 on time', 'quantity': 3, 'price': 35.0}
+catalog2-1          | 172.19.0.4 - - [19/Dec/2026 08:07:03] "GET /info/5 HTTP/1.1" 200 -
+catalog2-1          | [5001] update item=5 {'delta_quantity': -1} -> quantity=2 price=35.0 (cache invalidated, forwarding to peer)
+catalog2-1          | 172.19.0.4 - - [19/Dec/2026 08:07:03] "PUT /update/5 HTTP/1.1" 200 -
+catalog2-1          | [5001] replicated write item=5 {'delta_quantity': -1} -> quantity=1 price=35.0
+order2-1            | 172.19.0.7 - - [19/Dec/2026 08:07:22] "POST /purchase/1 HTTP/1.1" 200 -
+catalog2-1          | 172.19.0.2 - - [19/Dec/2026 08:07:04] "PUT /replicate/5 HTTP/1.1" 200 -
+catalog2-1          | [5001] replicated write item=5 {'delta_quantity': -1} -> quantity=0 price=35.0
+frontend-1          | 172.19.0.2 - - [19/Dec/2026 08:06:57] "POST /invalidate/5 HTTP/1.1" 200 -
+frontend-1          | [5000] purchase(5) -> order http://order1:5002: {'success': True, 'title': 'How to finish Project 3 on time'}
+catalog2-1          | 172.19.0.2 - - [19/Dec/2026 08:07:05] "PUT /replicate/5 HTTP/1.1" 200 -
+frontend-1          | 172.19.0.1 - - [19/Dec/2026 08:06:57] "POST /purchase/5 HTTP/1.1" 200 -
+catalog2-1          | [5001] info item=5 -> {'title': 'How to finish Project 3 on time', 'quantity': 0, 'price': 35.0}
+frontend-1          | [5000] INVALIDATE item=5 (was cached: False)
+frontend-1          | 172.19.0.3 - - [19/Dec/2026 08:06:57] "POST /invalidate/5 HTTP/1.1" 200 -
+frontend-1          | [5000] INVALIDATE item=5 (was cached: False)
+frontend-1          | 172.19.0.2 - - [19/Dec/2026 08:06:57] "POST /invalidate/5 HTTP/1.1" 200 -
+catalog2-1          | 172.19.0.5 - - [19/Dec/2026 08:07:06] "GET /info/5 HTTP/1.1" 200 -
+frontend-1          | [5000] purchase(5) -> order http://order2:5002: {'success': True, 'title': 'How to finish Project 3 on time'}
+frontend-1          | 172.19.0.1 - - [19/Dec/2026 08:06:58] "POST /purchase/5 HTTP/1.1" 200 -
+frontend-1          | [5000] INVALIDATE item=5 (was cached: False)
+frontend-1          | 172.19.0.2 - - [19/Dec/2026 08:06:59] "POST /invalidate/5 HTTP/1.1" 200 -
+frontend-1          | [5000] INVALIDATE item=5 (was cached: False)
+frontend-1          | 172.19.0.3 - - [19/Dec/2026 08:06:59] "POST /invalidate/5 HTTP/1.1" 200 -
+catalog2-1          | [5001] info item=5 -> {'title': 'How to finish Project 3 on time', 'quantity': 0, 'price': 35.0}
+catalog2-1          | 172.19.0.7 - - [19/Dec/2026 08:07:12] "GET /info/5 HTTP/1.1" 200 -
+catalog2-1          | [5001] info item=1 -> {'title': 'How to get a good grade in DOS in 40 minutes a day', 'quantity': 10, 'price': 50.0}
+catalog2-1          | 172.19.0.4 - - [19/Dec/2026 08:07:22] "GET /info/1 HTTP/1.1" 200 -
+frontend-1          | [5000] purchase(5) -> order http://order1:5002: {'success': True, 'title': 'How to finish Project 3 on time'}
+catalog2-1          | [5001] update item=1 {'delta_quantity': -1} -> quantity=9 price=50.0 (cache invalidated, forwarding to peer)
+catalog2-1          | 172.19.0.4 - - [19/Dec/2026 08:07:22] "PUT /update/1 HTTP/1.1" 200 -
+catalog2-1          | [5001] info item=1 -> {'title': 'How to get a good grade in DOS in 40 minutes a day', 'quantity': 9, 'price': 50.0}
+frontend-1          | 172.19.0.1 - - [19/Dec/2026 08:06:59] "POST /purchase/5 HTTP/1.1" 200 -
+frontend-1          | [5000] INVALIDATE item=5 (was cached: False)
+frontend-1          | 172.19.0.2 - - [19/Dec/2026 08:07:00] "POST /invalidate/5 HTTP/1.1" 200 -
+frontend-1          | [5000] INVALIDATE item=5 (was cached: False)
+frontend-1          | 172.19.0.3 - - [19/Dec/2026 08:07:00] "POST /invalidate/5 HTTP/1.1" 200 -
+frontend-1          | [5000] purchase(5) -> order http://order2:5002: {'success': True, 'title': 'How to finish Project 3 on time'}
+frontend-1          | 172.19.0.1 - - [19/Dec/2026 08:07:00] "POST /purchase/5 HTTP/1.1" 200 -
+catalog2-1          | 172.19.0.7 - - [19/Dec/2026 08:07:26] "GET /info/1 HTTP/1.1" 200 -
+frontend-1          | [5000] INVALIDATE item=5 (was cached: False)
+frontend-1          | 172.19.0.3 - - [19/Dec/2026 08:07:01] "POST /invalidate/5 HTTP/1.1" 200 -
+frontend-1          | [5000] INVALIDATE item=5 (was cached: False)
+frontend-1          | 172.19.0.2 - - [19/Dec/2026 08:07:01] "POST /invalidate/5 HTTP/1.1" 200 -
+frontend-1          | [5000] purchase(5) -> order http://order1:5002: {'success': True, 'title': 'How to finish Project 3 on time'}
+frontend-1          | 172.19.0.1 - - [19/Dec/2026 08:07:01] "POST /purchase/5 HTTP/1.1" 200 -
+frontend-1          | [5000] INVALIDATE item=5 (was cached: False)
+frontend-1          | 172.19.0.3 - - [19/Dec/2026 08:07:03] "POST /invalidate/5 HTTP/1.1" 200 -
+frontend-1          | [5000] INVALIDATE item=5 (was cached: False)
+frontend-1          | 172.19.0.2 - - [19/Dec/2026 08:07:03] "POST /invalidate/5 HTTP/1.1" 200 -
+frontend-1          | [5000] purchase(5) -> order http://order2:5002: {'success': True, 'title': 'How to finish Project 3 on time'}
+frontend-1          | 172.19.0.1 - - [19/Dec/2026 08:07:03] "POST /purchase/5 HTTP/1.1" 200 -
+frontend-1          | [5000] INVALIDATE item=5 (was cached: False)
+frontend-1          | 172.19.0.2 - - [19/Dec/2026 08:07:04] "POST /invalidate/5 HTTP/1.1" 200 -
+frontend-1          | [5000] INVALIDATE item=5 (was cached: False)
+frontend-1          | 172.19.0.3 - - [19/Dec/2026 08:07:04] "POST /invalidate/5 HTTP/1.1" 200 -
+frontend-1          | [5000] purchase(5) -> order http://order1:5002: {'success': True, 'title': 'How to finish Project 3 on time'}
+frontend-1          | 172.19.0.1 - - [19/Dec/2026 08:07:04] "POST /purchase/5 HTTP/1.1" 200 -
+frontend-1          | [5000] INVALIDATE item=5 (was cached: False)
+frontend-1          | 172.19.0.2 - - [19/Dec/2026 08:07:05] "POST /invalidate/5 HTTP/1.1" 200 -
+frontend-1          | [5000] INVALIDATE item=5 (was cached: False)
+frontend-1          | 172.19.0.3 - - [19/Dec/2026 08:07:05] "POST /invalidate/5 HTTP/1.1" 200 -
+frontend-1          | [5000] purchase(5) -> order http://order2:5002: {'success': True, 'title': 'How to finish Project 3 on time'}
+frontend-1          | 172.19.0.1 - - [19/Dec/2026 08:07:05] "POST /purchase/5 HTTP/1.1" 200 -
+frontend-1          | [5000] purchase(5) -> order http://order1:5002: {'error': 'out of stock', 'success': False}
+frontend-1          | 172.19.0.1 - - [19/Dec/2026 08:07:06] "[31m[1mPOST /purchase/5 HTTP/1.1[0m" 409 -
+frontend-1          | [5000] info(5) cache MISS -> catalog http://catalog2:5001: {'price': 35.0, 'quantity': 0, 'title': 'How to finish Project 3 on time'}
+frontend-1          | 172.19.0.1 - - [19/Dec/2026 08:07:12] "GET /info/5 HTTP/1.1" 200 -
+frontend-1          | [5000] info(1) cache MISS -> catalog http://catalog1:5001: {'price': 50.0, 'quantity': 10, 'title': 'How to get a good grade in DOS in 40 minutes a day'}
+frontend-1          | 172.19.0.1 - - [19/Dec/2026 08:07:18] "GET /info/1 HTTP/1.1" 200 -
+frontend-1          | [5000] INVALIDATE item=1 (was cached: True)
+frontend-1          | 172.19.0.3 - - [19/Dec/2026 08:07:22] "POST /invalidate/1 HTTP/1.1" 200 -
+frontend-1          | [5000] INVALIDATE item=1 (was cached: False)
+frontend-1          | 172.19.0.2 - - [19/Dec/2026 08:07:22] "POST /invalidate/1 HTTP/1.1" 200 -
+frontend-1          | [5000] purchase(1) -> order http://order2:5002: {'success': True, 'title': 'How to get a good grade in DOS in 40 minutes a day'}
+frontend-1          | 172.19.0.1 - - [19/Dec/2026 08:07:22] "POST /purchase/1 HTTP/1.1" 200 -
+frontend-1          | [5000] info(1) cache MISS -> catalog http://catalog2:5001: {'price': 50.0, 'quantity': 9, 'title': 'How to get a good grade in DOS in 40 minutes a day'}
+frontend-1          | 172.19.0.1 - - [19/Dec/2026 08:07:26] "GET /info/1 HTTP/1.1" 200 -
