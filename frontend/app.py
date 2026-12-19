@@ -1,5 +1,3 @@
-"""Front-end microservice: search(topic), info(item_number), purchase(item_number).
-search/info are forwarded to the catalog server, purchase to the order server."""
 import os
 
 import requests

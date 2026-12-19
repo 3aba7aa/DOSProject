@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 import statistics as st
 import time
 
